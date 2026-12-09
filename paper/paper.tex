@@ -1,0 +1,291 @@
+\documentclass[sigconf,anonymous,nonacm]{acmart}
+
+
+% Page numbering: acmart's sigconf format already sets printfolios=false, so
+% no folios are printed. \pagenumbering{gobble} makes \thepage empty, which
+% gives every page the same hyperref destination -- don't reintroduce it.
+
+%% \BibTeX command to typeset BibTeX logo in the docs
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    Bib\TeX}}}
+
+% \let\labelindent\relax
+% \microtypecontext{spacing=nonfrench}
+
+
+%% Rights management information. 
+
+% \setcopyright{acmlicensed}
+% \copyrightyear{2026}
+% \acmYear{2026}
+% \acmDOI{XXXXXXX.XXXXXXX}
+% %% These commands are for a PROCEEDINGS abstract or paper.
+% \acmConference[CCS '26]{ACM Conference on Computer and Communications Security}{November
+% 2026}{Hague, NL}
+
+%%
+%%  Uncomment \acmBooktitle if the title of the proceedings is different
+%%  from ``Proceedings of ...''!
+%%
+%%\acmBooktitle{Woodstock '18: ACM Symposium on Neural Gaze Detection,
+%%  June 03--05, 2018, Woodstock, NY}
+
+% \usepackage{cite}
+% \def\citepunct{,\,}
+
+% \PassOptionsToPackage{hyphens}{url}
+
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{epstopdf}
+\usepackage{epsfig}
+% \usepackage[hyphens]{url}
+\usepackage{etoolbox}
+\usepackage{tikz}
+\usepackage{amsmath}
+% \usepackage{stmaryrd}   % unused; re-enable if \llbracket etc. are needed
+\usepackage{mathtools}
+\usepackage{hhline}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{xcolor,colortbl}
+\usepackage{array}
+\usepackage{xspace}
+\usepackage{pifont}
+% \usepackage{csquotes}
+\usepackage{subcaption}
+\usepackage[most]{tcolorbox}
+% hyphenat's only load-time warning is the advisory banner about [htt] causing
+% font warnings; the \touchttfonts wrapper below removes those, so demote it.
+\makeatletter
+\let\saved@PackageWarning\PackageWarning
+\let\PackageWarning\PackageInfo
+\usepackage[htt]{hyphenat}
+\let\PackageWarning\saved@PackageWarning
+\makeatother
+% [htt] lets \texttt{} hyphenate, which this paper needs: it is full of long
+% API identifiers that overflow the column otherwise. To install the hyphen
+% character, hyphenat selects every tt series/shape combination at
+% \begin{document}; Inconsolata provides only some of them, and each miss logs
+% a substitution warning that hyphenat itself documents as ignorable.
+% \hyphenchar is a global font assignment, so the probing can be done with
+% those warnings downgraded to log messages.
+\makeatletter
+\let\hyphenat@touchttfonts\touchttfonts
+\renewcommand{\touchttfonts}{%
+  \begingroup
+    \let\@font@warning\@font@info
+    \hyphenat@touchttfonts
+  \endgroup
+  \gdef\@defaultsubs{}}
+\makeatother
+
+%\usepackage{subcaption}
+\usepackage[flushleft]{threeparttable}
+% \usepackage[multiple]{footmisc}  % unused: no adjacent footnote marks in the paper
+\usepackage{adjustbox}
+\usepackage{diagbox}
+% \usepackage[subtle]{savetrees}
+% \usepackage{authblk}
+% \usepackage[font={small,it},labelfont=bf]{caption}
+\usetikzlibrary{arrows}
+%  For filled circles
+% \usepackage{wasysym}    % unused; re-enable if \CIRCLE etc. are needed
+%  For longtable
+\usepackage{longtable}
+
+\usepackage{listings}
+
+% For Icons
+\usepackage{fontawesome5}
+\usepackage{cleveref}
+
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\definecolor{Gray}{gray}{0.9}
+\definecolor{persiangreen}{rgb}{0.0, 0.65, 0.58}
+\definecolor{viridian}{rgb}{0.25, 0.51, 0.43}
+\definecolor{ruddy}{rgb}{1.0, 0.0, 0.16}
+
+\newcommand{\cmark}{\color{black}\ding{51}}%
+\newcommand{\xmark}{\color{ruddy}\ding{55}}%
+
+%\newcommand{\bnote}[1]{\textbf{\textcolor{blue}{[#1]}}}
+\newcommand{\bnote}[1]{\textcolor{blue}{#1}}
+\newcommand{\mnote}[1]{\textbf{\textcolor{magenta}{[#1]}}}
+\newcommand{\rnote}[1]{\textbf{\textcolor{red}{[#1]}}}
+
+\newcommand{\js}{JavaScript\xspace}
+\newcommand{\mac}{macOS\xspace}
+\newcommand{\system}{MiniMe\xspace}
+
+\DeclareRobustCommand*\circledchar[2]{
+  \tikz[baseline=(c.base)]
+    \node[circle, white, font=\sffamily\bfseries, fill={#1},
+    draw={#1}, inner sep=0pt, minimum size=1em](c){#2};
+}
+\newcommand*\circlea[1]{\circledchar{persiangreen}{#1}}
+\newcommand*\circlered[1]{\circledchar{red}{#1}}
+
+\definecolor{borderblue}{HTML}{006EAF}
+\definecolor{fillblue}{HTML}{1BA1E2}
+%\DeclareRobustCommand*\circledbluechar[2]{
+%  \tikz[baseline=(c.base)]
+%    \node[circle, white, font=\sffamily, fill={#1},
+%    draw={borderblue}, inner sep=0pt, minimum size=1em](c){\footnotesize#2};
+%}
+\DeclareRobustCommand*\circledbluechar[2]{%
+  \leavevmode
+  \tikz[baseline=(c.base)]{%
+    \node[
+      circle,
+      white,
+      font=\sffamily,
+      fill={#1},
+      draw={borderblue},
+      inner sep=0pt,
+      minimum size=1em
+    ] (c) {\footnotesize#2};
+  }%
+  \unskip\nobreak
+}
+%\newcommand*\circleblue[1]{\circledbluechar{fillblue}{#1}}
+\newcommand*\circleblue[1]{\circledbluechar{fillblue}{#1}\ignorespaces}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+
+\definecolor{lightgray}{rgb}{0.95, 0.95, 0.95}
+\definecolor{darkgray}{rgb}{0.4, 0.4, 0.4}
+\definecolor{editorOcher}{rgb}{1, 0.5, 0} % #FF7F00 -> rgb(239, 169, 0)
+\definecolor{editorGreen}{rgb}{0, 0.5, 0} % #007C00 -> rgb(0, 124, 0)
+\definecolor{orange}{rgb}{1,0.45,0.13}
+\definecolor{olive}{rgb}{0.17,0.59,0.20}
+\definecolor{brown}{rgb}{0.69,0.31,0.31}
+\definecolor{purple}{rgb}{0.38,0.18,0.81}
+\definecolor{lightblue}{rgb}{0.1,0.57,0.7}
+\definecolor{lightred}{rgb}{1,0.4,0.5}
+\definecolor{darkpurple}{rgb}{0.502, 0.26, 0.747}
+\definecolor{background}{HTML}{EEEEEE}
+\definecolor{commentgreen}{RGB}{2,112,10}
+\definecolor{eminence}{RGB}{108,48,130}
+
+\usepackage{xurl}
+
+\hypersetup{
+  hidelinks,
+  linkcolor = {darkpurple},
+  breaklinks = true
+}
+\usepackage{upquote}
+
+\definecolor{eclipseStrings}{RGB}{42,0,255}
+\definecolor{eclipseKeywords}{RGB}{127,0,85}
+\definecolor{delim}{RGB}{20,105,176}
+\definecolor{numb}{RGB}{106, 109, 32}
+\definecolor{string}{rgb}{0.64,0.08,0.08}
+
+\lstdefinelanguage{Swift}{
+  keywords={typeof, new, true, false, catch, function, func, async, return, null, catch, switch, var, if, in, while, do, else, case, break, 
+  AVCaptureSession, AVCaptureDeviceInput, AVCaptureDevice, video, authorized, notDetermined},
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywords={class, export, boolean, throw, implements, import, this},
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  frame=single,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstset{
+   language=Swift,
+   backgroundcolor=\color{lightgray},
+   extendedchars=true,
+   basicstyle=\footnotesize\ttfamily,
+   showstringspaces=false,
+   showspaces=false,
+  %  numbers=left,
+  %  numberstyle=\footnotesize,
+   %numbersep=9pt,
+   xleftmargin=11pt,
+   numbersep=1mm,
+   tabsize=2,
+   breaklines=true,
+   showtabs=false,
+   captionpos=b
+}
+
+\lstdefinelanguage{json}{
+  keywordstyle=\color{blue}\bfseries,
+  keywords={Camera, Data,Type, Purpose, Handling, User, Permission, API, Access, true, false, notdetermined},
+  keywordstyle=\color{lightblue},
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  frame=single,
+%    rulecolor=\color{black},
+%    showspaces=false,
+%    showtabs=false,
+%    breaklines=true,
+%    breakatwhitespace=true,
+%    basicstyle=\ttfamily\small,
+%    upquote=true,
+%    morestring=[b]",
+%    stringstyle=\color{string},
+    literate=
+     *{0}{{{\color{numb}0}}}{1}
+      {1}{{{\color{numb}1}}}{1}
+      {2}{{{\color{numb}2}}}{1}
+      {3}{{{\color{numb}3}}}{1}
+      {4}{{{\color{numb}4}}}{1}
+      {5}{{{\color{numb}5}}}{1}
+      {6}{{{\color{numb}6}}}{1}
+      {7}{{{\color{numb}7}}}{1}
+      {8}{{{\color{numb}8}}}{1}
+      {9}{{{\color{numb}9}}}{1}
+      {\{}{{{\color{delim}{\{}}}}{1}
+      {\}}{{{\color{delim}{\}}}}}{1}
+      {[}{{{\color{delim}{[}}}}{1}
+      {]}{{{\color{delim}{]}}}}{1},
+}
+
+% \widowpenalty10000
+% \clubpenalty10000
+% Extra stretch pass for narrow columns with long \texttt identifiers
+\setlength{\emergencystretch}{1em}
+
+\begin{document}
+
+\title{Front Row to a Fake Show:\\Tracing Concert Livestream Impersonation on Youtube}
+\author{Anonymous Author(s)}
+
+
+\input{abstract}
+
+\maketitle
+
+\input{introduction}
+\input{background}
+\input{methodology}
+\input{evaluation}
+\input{discussion}
+\input{related}
+\input{conclusion}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{paper}
+
+
+\end{document}
